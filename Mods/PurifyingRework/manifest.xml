@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>purifying-rework</ID>
+  <Name>Purifying Rework</Name>
+  <Author>fluoswy</Author>
+  <ModVersion>1.0.1</ModVersion>
+  <Description>Reworks the plant Purifying trait to remove a percentage of every contaminant plus a fixed shared amount per cycle (plant-harming ones first); everything except water and minerals is removed and turned into water. Values configurable in mod settings.
+
+把植物“净化水质”性状改为“百分比 + 固定总额度”：每周期先去除各污染物的一定百分比，再用固定总额度优先清除伤害作物的成分；除水和矿物质外都会被去除，去掉的量变成水。数值可在 Mod 设置中调整。</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>PurifyingRework.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

@@ -1,0 +1,12 @@
+# 简体中文
+mod_name,"蒸发器分馏"
+cfg_enabled_name,"启用分馏"
+cfg_enabled_desc,"关闭后蒸发器按原版结算（新增的槽位仍会显示，但不起作用）。"
+cfg_bonus_name,"第 2–4 个化学模组的处理量加成（%/个）"
+cfg_bonus_desc,"每晚处理量 = 300 mL × (1 + 性能/100 + 此值/100 × (模组数 − 1))。范围 0–1000。"
+cfg_power_name,"每个化学模组增加的耗电"
+cfg_power_desc,"蒸发器基础耗电 6，每个化学模组再加此值（仍受效率模组影响）。范围 0–50。"
+slot_alcohol,"酒精馏分"
+slot_lipobond,"脂合剂馏分"
+slot_chem,"化学模组"
+slot_water,"水馏分"

@@ -1,0 +1,76 @@
+[h1]伦Sir的升迁之路[/h1]
+
+玩到伦警官那段的时候，我一直觉得他的故事没讲完。
+原作里他露了几次面，第三周过后就再没出现过——这个 Mod 就是把后面的事补上。
+
+[h2]讲的是什么[/h2]
+布歇警官要退休了。他管的是下层区成瘾品的案子，这个位子在治安部里一直是明码标价的。
+伦警官盯上了它。
+
+他会怎么去拿这个位子，要看你前面做了什么：
+[list]
+[*]如果你当初卖给他止痛药，看着他越陷越深——他会来找你借钱，让你帮着置办“打点上面”的礼物，赌一把升职。
+[*]如果你给过他赛纳普斯，或者压根没卖过他那些东西——清醒过来的伦警官不打算花钱买官。他想走另一条路，而他需要一个线人。
+[/list]
+
+后面还会和原作塞尔皮科的故事撞在一起。那本名册最后落到谁手里，会决定伦警官的结局。
+不剧透太多，结局有好几个，有的会给你长期的好处，有的会让你付出代价。
+
+[h2]玩之前看一下[/h2]
+[list]
+[*]需要[b]第 30 天之前[/b]的存档，最好新开一档。已经过了第 30 天的存档不会触发。
+[*]无尽模式不触发；原作里把伦警官举报抓了的话也不触发。
+[*]中英双语，跟随游戏语言。
+[*]适用游戏版本 0.46。
+[/list]
+
+[h2]兼容性[/h2]
+改动了证据结算、盘查、几个治安部特权的判定，以及塞尔皮科线的一点点逻辑。如果别的 Mod 也改了这些，可能会打架。不需要任何额外权限。
+
+v0.6.2 支持《整盒买卖——可分拆的大包装药物》的梦尘盒。每周交货时可与散装梦尘混交，按实收份数和纯度结算。盒内梦尘交完后，伦警官会一并收走空盒。
+
+[h2]有问题？[/h2]
+刚发布，肯定还有没发现的 bug。遇到问题欢迎在评论区说一声，最好附上游戏日志 Player.log 里带 [LunSir] 的那几行，我好查。
+
+祝你今天平安无事。
+
+-----------------------------------------
+
+[h1]LunSir's Promotion[/h1]
+
+When I got to Officer Lun's part of the game, it always felt like his story wasn't finished.
+He shows up a few times, then after the third week he's just gone. This mod tells what happens next.
+
+[h2]What it's about[/h2]
+Officer Boucher is retiring. He runs the Lower Levels narcotics desk, and everyone at Security knows that seat has a price tag.
+Lun wants it.
+
+How he goes after it depends on what you did earlier:
+[list]
+[*]If you sold him those "painkillers" and watched him slide, he'll come to borrow money and have you put together gifts for the people upstairs. Then he rolls the dice on a promotion.
+[*]If you gave him Synaprest, or never sold him that stuff at all, a sober Lun won't buy his way up. He wants to do it another way, and for that he needs an informant.
+[/list]
+
+Later on, his story runs straight into Serpico's. Whoever ends up with that ledger decides how things end for Lun.
+I won't spoil much: there are several endings. Some pay off for a long time, some cost you.
+
+[h2]Before you play[/h2]
+[list]
+[*]You need a save that hasn't reached [b]day 30[/b] yet. A new game is best. Saves past day 30 won't trigger it.
+[*]Doesn't trigger in endless mode, or if you got Lun arrested in the base game.
+[*]Chinese and English, follows your game language.
+[*]For game version 0.46.
+[/list]
+
+[h2]Compatibility[/h2]
+Touches evidence handling, store inspections, a few Security perk checks, and a little of the Serpico storyline. Other mods that change the same things might clash. No extra permissions needed.
+
+Version 0.6.2 supports Dream Dust cases from By the Case — Splittable Medicine Packs. Mix cases and loose vials in weekly deliveries. Lun counts the actual quantity and purity, and takes any case emptied by the delivery.
+
+[h2]Problems?[/h2]
+It's freshly released, so there are surely bugs I haven't found. Let me know in the comments, ideally with the lines containing [LunSir] from your Player.log so I can track it down.
+
+Have a secure shift.
+
+-----------------------------------------
+[i]Made by Claude[/i]

@@ -1,0 +1,45 @@
+[h1]试剂纯化 Reagent Purifier[/h1]
+
+[b]让净水器可以纯化化学试剂。[/b] 把装有试剂的瓶子放进净水器，过夜即可去除其中的杂质，试剂本身不损失。
+
+[h2]支持的试剂[/h2]
+[list]
+[*]酸、碱
+[*]还原剂
+[*]Fanta 前体（甲羟醇 + 稳定剂）
+[*]脂合剂
+[/list]
+萃取液和成品溶液（咖啡因、奥克莫吸、Fanta 等）不受影响。水和酒精不算杂质；试剂量不超过水量的容器仍按原版方式净化水。
+
+[h2]规则（与原版净水器一致）[/h2]
+[list]
+[*]会去除：重金属、化学污染物、物理污染物、微生物、有机废物、矿物质、微塑料等
+[*]每晚处理量 = (min(总体积, 10 L) × 0.3% + 25 mL) × (脏度加成 + 性能/100) × 1.25
+[*]纯度上限由质量加成决定：<15 为 99%，≥100 为 99.9%，≥200 为 100%
+[*]先去大颗粒杂质，矿物质、化学污染物、重金属最后去
+[/list]
+不添加新物品，可随时卸载，不影响存档。
+
+[hr][/hr]
+
+[h1]Reagent Purifier[/h1]
+
+[b]Lets the Water Purifier purify chemical reagents.[/b] Put a bottle of reagent into a purifier and leave it overnight: impurities are removed while the reagent itself is kept.
+
+[h2]Supported reagents[/h2]
+[list]
+[*]Acid, base
+[*]Reducing agent
+[*]Fanta precursor (methylol + stabilizing agent)
+[*]Lipobond agent
+[/list]
+Extracts and finished solutions (caffeine, Nomore, Fanta...) are not affected. Water and alcohol are not treated as impurities; containers holding no more reagent than water are purified as normal water.
+
+[h2]Rules (same as the vanilla purifier)[/h2]
+[list]
+[*]Removes heavy metals, chemical contaminants, physical contaminants, microbes, organic waste, minerals, microplastics and more
+[*]Amount per night = (min(total, 10 L) × 0.3% + 25 mL) × (dirt bonus + performance/100) × 1.25
+[*]Purity cap from quality bonus: <15 → 99%, ≥100 → 99.9%, ≥200 → 100%
+[*]Large particles first; minerals, chemical contaminants and heavy metals last
+[/list]
+Adds no new items. Safe to remove at any time.

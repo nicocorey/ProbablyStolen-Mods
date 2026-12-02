@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>fillerweed-genome</ID>
+  <Name>Fillerweed Genome -100</Name>
+  <Author>fluoswy</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Changes fillerweed's base genome complexity from -8 to -100 so DNA editing rarely loses success rate or speed to complexity and heat. Complexity changes from editing still apply normally. Calculation-only, safe to uninstall anytime.
+
+把填料草的基因复杂度从 -8 改为 -100，DNA 编辑器编辑填料草时几乎不会因为复杂度和热度降低成功率、拖慢速度。编辑造成的复杂度变化照常计算。只改计算结果，不写入存档，可随时卸载。</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>FillerweedGenome.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

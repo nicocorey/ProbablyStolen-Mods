@@ -1,0 +1,11 @@
+# 简体中文
+mod_name,"净化水质改良"
+cfg_enabled_name,"启用新的净化规则"
+cfg_enabled_desc,"关闭后使用原版净化水质效果。"
+cfg_fixed_ml_name,"每级固定额度（mL）"
+cfg_fixed_ml_desc,"每周期额外去除的污染物总量 = 此值 × 等级^0.75（所有成分共用）。不小于 0。"
+cfg_pct_rank_name,"每级百分比（%）"
+cfg_pct_rank_desc,"每周期每种成分先去除 含量 × 此值% × 等级^0.75。原版为 10。不小于 0。"
+cfg_pct_cap_name,"百分比上限（%）"
+cfg_pct_cap_desc,"百分比部分的最高值。原版为 95。范围 0–100。"
+trait_desc,"每周期去除各污染物的 {0}%，再额外去除共 {1} mL（优先清除伤害作物的成分），去掉的量变成水。纯度上限 {2}%。"

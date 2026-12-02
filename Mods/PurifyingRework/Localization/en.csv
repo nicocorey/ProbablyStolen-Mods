@@ -1,0 +1,11 @@
+# English
+mod_name,"Purifying Rework"
+cfg_enabled_name,"Enable new purifying rules"
+cfg_enabled_desc,"When off, the vanilla Purifying effect is used."
+cfg_fixed_ml_name,"Fixed amount per rank (mL)"
+cfg_fixed_ml_desc,"Extra contaminant removed per cycle = this * rank^0.75 (shared by all contaminants). Minimum 0."
+cfg_pct_rank_name,"Percent per rank (%)"
+cfg_pct_rank_desc,"Each cycle every contaminant first loses amount * this% * rank^0.75. Vanilla is 10. Minimum 0."
+cfg_pct_cap_name,"Percent cap (%)"
+cfg_pct_cap_desc,"Maximum for the percent part. Vanilla is 95. Range 0-100."
+trait_desc,"Each cycle removes {0}% of every contaminant plus {1} mL in total (plant-harming ones first), turning it into water. Purity cap {2}%."

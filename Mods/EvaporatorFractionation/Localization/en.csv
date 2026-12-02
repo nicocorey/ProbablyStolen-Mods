@@ -1,0 +1,12 @@
+# English
+mod_name,"Evaporator Fractionation"
+cfg_enabled_name,"Enable fractionation"
+cfg_enabled_desc,"When off, the evaporator works as vanilla (the extra slots stay visible but do nothing)."
+cfg_bonus_name,"Throughput bonus per chem module beyond the first (%)"
+cfg_bonus_desc,"Per night = 300 mL * (1 + performance/100 + this/100 * (modules - 1)). Range 0-1000."
+cfg_power_name,"Extra power per chem module"
+cfg_power_desc,"Base power is 6; each chem module adds this (efficiency modules still apply). Range 0-50."
+slot_alcohol,"Alcohol"
+slot_lipobond,"Lipobond"
+slot_chem,"Chem Modules"
+slot_water,"Water"

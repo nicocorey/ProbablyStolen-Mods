@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>learning-algo-cap100</ID>
+  <Name>Learning Algo Cap 100</Name>
+  <Author>fluoswy</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Sets the performance, efficiency, and quality caps of Self-Learning Algorithm modules to 100 (vanilla is 2x initial bonus). Caps already above 100 are preserved. Applies to existing Self-Learning modules as well.
+
+把“自学习算法”模组的性能、效率、质量上限都设为 100（原版为初始加成的 2 倍）。原本上限高于 100 的保持不变。已经拥有的自学习模组同样生效。</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>LearningAlgoCap100.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

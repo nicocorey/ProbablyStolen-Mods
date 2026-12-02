@@ -1,0 +1,25 @@
+# 编译产物与日志
+*.dll
+*.pdb
+*.exe
+*.7z
+*.zip
+*.log
+build_log.txt
+
+# 备份与测试临时文件
+*.bak
+*.tmp
+
+# SteamCMD 打包与上传临时文件
+Workshop/content/
+*.vdf
+
+# Python / IDE / 系统临时文件
+__pycache__/
+*.pyc
+.vs/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

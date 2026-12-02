@@ -1,0 +1,42 @@
+伦Sir的升迁之路 —— 发布到 Steam 创意工坊
+
+【上传前确认】
+  1. 已经用 build.bat 编译成功（build_log.txt 是空的），并在游戏里确认 Mod 能正常加载。
+  2. Mods\LunSirPromotion 里的 manifest.xml：ModVersion 是这次要发布的版本号（现在是 0.6.2）。
+  3. Mods\LunSirPromotion\preview.png 是封面（512×512，不能超过 1 MB）。
+  4. SteamCMD 在 D:\steamcmd\steamcmd.exe（上传试剂纯化时已经装过；不在这里的话，脚本会让你输入路径）。
+
+【第一次上传】
+  双击本文件夹里的 upload.bat，按提示操作：
+    1. 脚本检查文件，把整个 Mods\LunSirPromotion 文件夹（DLL、manifest、封面、说明.txt、Localization）
+       复制到本文件夹的 content\ 里——这就是上传到工坊的内容。
+    2. 输入更新说明：只能用英文（批处理里中文会乱码），直接回车就是 "Initial release"。
+    3. 输入 Steam 登录账号名（不是昵称），再按提示输入密码和 Steam 令牌验证码。
+    4. 上传成功后，物品 ID 自动保存到 publishedfileid.txt。
+  第一次上传的物品是“私密”的，只有你自己能看到，标题暂时是英文的 "LunSir's Promotion"。
+
+【上传后在网页上设置】
+  1. 打开脚本最后显示的链接（steamcommunity.com/sharedfiles/filedetails/?id=物品ID）。
+  2. 第一次打开如果顶部提示要接受“创意工坊法律协议”，先接受，否则别人看不到这个物品。
+  3. 点“编辑标题与描述”：
+       标题改成：伦Sir的升迁之路 LunSir's Promotion
+       描述：把 description.txt 的内容整段粘贴进去（BBCode，中英双语）
+  4. 检查封面和描述显示正常，然后把可见性改成“公开”。
+  5. 想多放几张截图的话，在物品页面右侧“添加/编辑图片和视频”里上传游戏截图。
+
+【自己测试工坊版】
+  本地 Mods\LunSirPromotion 和工坊版是同一个 ID，游戏会优先用本地的。
+  想确认工坊版能用：订阅后，先把本地的 Mods\LunSirPromotion 文件夹移到别处，再启动游戏，
+  Mod 菜单里“审阅并启用”一次；测完再移回来。
+
+【以后更新】
+  v0.6.2 英文更新说明：Weekly deliveries now accept Dream Dust cases, including mixed handovers with loose vials.
+  改代码或台词 → build.bat（只改了台词可以不编译）→ 把 manifest.xml 的 ModVersion 改大一点
+  → 双击 upload.bat → 输入英文更新说明。
+  脚本会读 publishedfileid.txt，更新同一个物品，不会新建。网页上的标题、描述、可见性不会被覆盖。
+  中文更新说明可以上传后在物品页面的“更新日志”里手动编辑。
+
+【注意】
+  - 不要删 publishedfileid.txt，删了再上传会新建一个重复的物品。
+  - 不要把 upload.bat 复制给试剂纯化用，两个 Mod 各用各的 Workshop 文件夹。
+  - 上传失败时，把黑窗口里的输出发给 Claude。

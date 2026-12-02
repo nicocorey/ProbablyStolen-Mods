@@ -1,0 +1,23 @@
+试剂纯化 —— 发布到 Steam 创意工坊
+
+准备
+  1. 双击 ModSource\ReagentPurifier\build.bat 重新编译（v1.1.0），
+     进游戏确认 Mod 能正常加载（Mod 菜单里重新“审阅并启用”一次）。
+  2. 下载 SteamCMD：https://developer.valvesoftware.com/wiki/SteamCMD
+     （Windows 版 steamcmd.zip），解压到 C:\steamcmd\，先双击运行一次让它自动更新完。
+  3. 你的 Steam 账号需要已接受创意工坊法律协议（第一次上传后在物品页面上方会有提示）。
+
+上传
+  双击本文件夹里的 upload.bat：
+    - 自动把 Mods\ReagentPurifier 里的 manifest.xml、ReagentPurifier.dll、preview.png、README.txt
+      复制到 content 文件夹（这就是上传到工坊的内容）
+    - 输入更新说明、Steam 账号名，按提示输入密码和 Steam 令牌
+    - 首次上传默认“私密”
+    - 上传成功后物品 ID 会保存在 publishedfileid.txt，以后再运行就是更新同一个物品
+
+上传之后
+  - 打开物品页面，点“编辑标题与描述”，把 description.txt 的内容整段粘贴进去（支持 BBCode，中英双语）
+  - 检查标题、预览图，确认后把可见性改成“公开”
+  - 自己订阅后，本地 Mods\ReagentPurifier 和工坊版本 ID 相同，游戏会优先用本地版本；
+    想测试工坊版本，把本地文件夹先移走
+  - 以后更新：改代码 → build.bat → 修改 manifest.xml 里的 ModVersion → upload.bat
