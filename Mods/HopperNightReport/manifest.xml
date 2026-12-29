@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>pps-hopper-night-report</ID>
+  <Name>Hopper Night Report</Name>
+  <Author>fluoswy</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Reports successful nightly hopper transfers and overflow transfers by item. Adds a notice when a scheduled hopper transfer cannot place some items.
+
+在夜间报告里按物品显示料斗的定时搬运和溢出转运件数，并提示定时搬运时有物品未能放入目标库存。</Description>
+  <GameVersions>
+    <Version>1.0.0 - 1.0.2</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>HopperNightReport.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

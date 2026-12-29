@@ -8,7 +8,7 @@
 
 把“自学习算法”模组的性能、效率、质量上限都设为 100（原版为初始加成的 2 倍）。原本上限高于 100 的保持不变。已经拥有的自学习模组同样生效。</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>

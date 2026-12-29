@@ -1,4 +1,4 @@
-试剂纯化 Reagent Purifier  v1.1.0
+试剂纯化 Reagent Purifier  v1.2.1
 ==================================
 
 【中文】
@@ -11,11 +11,12 @@
 水和酒精不算杂质（之后用蒸发器蒸掉即可）。
 试剂量不超过水量的容器，仍按原版方式净化水。
 
-规则与原版净水器一致：
+处理量与纯度：
   每晚处理量 = (min(总体积, 10 L) × 0.3% + 25 mL) × (脏度加成 + 性能/100) × 1.25
-  纯度上限看质量加成：<15 → 99%；≥15 → 99.15%；≥25 → 99.35%；≥50 → 99.65%；
-                      ≥75 → 99.8%；≥100 → 99.9%；≥200 → 100%
-  先去大颗粒杂质；矿物质、化学污染物、重金属最后去。
+  纯度上限看质量加成：<15 → 99.01%；≥15 → 99.16%；≥25 → 99.36%；≥50 → 99.65%；
+                      ≥75 → 99.80%；≥100 → 99.91%；≥200 → 100%
+  按 1.0.1.5 净水器规则，先按比例去除其他可过滤杂质，剩余处理量才用于重金属和化学污染物。
+  后一组也按比例去除。达到纯度上限就停止，直接扣除已去除的杂质体积。
 
 不添加新物品，可随时卸载，不影响存档。
 
@@ -29,10 +30,13 @@ agent), lipobond agent. Extracts and finished solutions (caffeine, Nomore, Fanta
 not affected. Water and alcohol are not treated as impurities (evaporate them later).
 Containers holding no more reagent than water are purified as normal water.
 
-Same rules as the vanilla purifier:
+Throughput and purity:
   Amount per night = (min(total, 10 L) x 0.3% + 25 mL) x (dirt bonus + performance/100) x 1.25
-  Purity cap from quality bonus: <15 → 99%; ≥15 → 99.15%; ≥25 → 99.35%; ≥50 → 99.65%;
-                                 ≥75 → 99.8%; ≥100 → 99.9%; ≥200 → 100%
-  Large particles first; minerals, chemical contaminants and heavy metals last.
+  Purity cap from quality bonus: <15 → 99.01%; ≥15 → 99.16%; ≥25 → 99.36%; ≥50 → 99.65%;
+                                 ≥75 → 99.80%; ≥100 → 99.91%; ≥200 → 100%
+  Follows the 1.0.1.5 removal order. The purifier removes other filterable impurities
+  proportionally before spending any remaining capacity on heavy metals and chemical
+  contaminants, also in proportion. It stops at the purity cap. Removed impurities
+  reduce the liquid volume by the amount removed.
 
 Adds no new items. Safe to remove at any time.

@@ -4,11 +4,11 @@
   <Name>Evaporator Fractionation</Name>
   <Author>fluoswy</Author>
   <ModVersion>1.0.1</ModVersion>
-  <Description>Adds a chem module bay and alcohol / lipobond distillate slots to the evaporator. One chem module enables fractional distillation (lowest boiling point first, each liquid to its own slot; Solvent Recovery no longer alcohol-only); modules 2-4 add +50% throughput each; +2 power per module.
+  <Description>Adds a chem module bay and alcohol / lipobond distillate slots to the evaporator. One chem module enables fractional distillation (lowest boiling point first, each liquid to its own slot; Solvent Recovery no longer alcohol-only); modules 2-4 add +50% throughput each; +2 power per module. Before uninstalling, remove chem modules and containers from the alcohol and lipobond distillate slots or they will be lost on load; base power draw remains at its pre-uninstall value.
 
-给蒸发器增加化学模组栏和酒精、脂合剂两个馏分槽。装 1 个化学设备模组即开启分馏：按沸点从低到高蒸，水、酒精、脂合剂各进各的槽，溶剂回收模组不再只回收酒精；第 2–4 个模组每个 +50% 处理量；每个模组耗电 +2。</Description>
+给蒸发器增加化学模组栏和酒精、脂合剂两个馏分槽。装 1 个化学设备模组即开启分馏：按沸点从低到高蒸，水、酒精、脂合剂各进各的槽，溶剂回收模组不再只回收酒精；第 2–4 个模组每个 +50% 处理量；每个模组耗电 +2。卸载前请先取出蒸发器中的化学模组及酒精、脂合剂槽内的容器，否则读档时会丢失；卸载后蒸发器基础耗电保留为卸载前的值。</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>

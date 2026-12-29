@@ -30,17 +30,32 @@ namespace PurifyingRework
         public static ConfigEntry<float> FixedMlPerRank;
         public static ConfigEntry<float> PercentPerRank;
         public static ConfigEntry<float> PercentCap;
+        private static ModLog log;
 
         static Func<string> T(string key)
         {
             return delegate { return ModHelper.GetLocalized(ModId, key); };
         }
 
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log("[PurifyingRework] " + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError("[PurifyingRework] " + msg);
+        }
+
         public void Init(ModManifest manifest)
         {
+            log = manifest == null ? null : new ModLog(manifest);
+            string modId = manifest == null ? ModId : manifest.ID;
             try
             {
-                ModConfig cfg = ModConfig.For(ModId);
+                ModConfig cfg = ModHelper.GetConfig(modId);
                 string sec = "Purifying";
                 Enabled = cfg.Define("enabled", true, sec,
                     T("cfg_enabled_name"),
@@ -64,9 +79,9 @@ namespace PurifyingRework
             }
             catch (Exception e)
             {
-                Debug.LogError("[PurifyingRework] Config failed, using defaults: " + e);
+                LogError("Config failed, using defaults: " + e);
             }
-            Debug.Log("[PurifyingRework] Loaded: Purifying trait reworked to percent + shared fixed budget.");
+            LogInfo("Loaded: Purifying trait reworked to percent + shared fixed budget.");
         }
 
         public void OnEnable() { }
@@ -191,7 +206,7 @@ namespace PurifyingRework
             }
             catch (Exception e)
             {
-                Debug.LogError("[PurifyingRework] Error, falling back to vanilla / 出错，改用原版逻辑: " + e);
+                PurifyingReworkMod.LogError("Error, falling back to vanilla / 出错，改用原版逻辑: " + e);
                 return true;
             }
         }
@@ -215,7 +230,7 @@ namespace PurifyingRework
             }
             catch (Exception e)
             {
-                Debug.LogError("[PurifyingRework] Describe error: " + e);
+                PurifyingReworkMod.LogError("Describe error: " + e);
                 return true;
             }
         }

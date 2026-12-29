@@ -3,12 +3,12 @@
   <ID>reagent-purifier</ID>
   <Name>Reagent Purifier</Name>
   <Author>fluoswy</Author>
-  <ModVersion>1.1.0</ModVersion>
-  <Description>Water purifiers can now purify chemical reagents (acid, base, reducing agent, Fanta precursor, lipobond agent): heavy metals, chemical contaminants, physical contaminants, microbes and other impurities are removed while the reagent itself is kept. Speed and purity cap follow the purifier's normal performance/quality rules.
+  <ModVersion>1.2.1</ModVersion>
+  <Description>Water purifiers can now purify chemical reagents (acid, base, reducing agent, Fanta precursor, lipobond agent). They remove other impurities before heavy metals and chemical contaminants, reducing the liquid volume by the amount removed while keeping the reagent. Speed and purity cap follow the purifier's normal performance/quality rules.
 
-净水器可以纯化化学试剂（酸、碱、还原剂、Fanta 前体、脂合剂），去除重金属、化学污染物、物理污染物、微生物等杂质，试剂本身不损失。速度与纯度上限沿用净水器的性能/质量规则。</Description>
+净水器可以纯化化学试剂（酸、碱、还原剂、Fanta 前体、脂合剂）。先去除其他杂质，再处理重金属和化学污染物。去掉多少杂质，液体就减少多少，试剂本身不损失。速度与纯度上限沿用净水器的性能和质量规则。</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>

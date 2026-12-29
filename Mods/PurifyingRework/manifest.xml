@@ -8,7 +8,7 @@
 
 把植物“净化水质”性状改为“百分比 + 固定总额度”：每周期先去除各污染物的一定百分比，再用固定总额度优先清除伤害作物的成分；除水和矿物质外都会被去除，去掉的量变成水。数值可在 Mod 设置中调整。</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>

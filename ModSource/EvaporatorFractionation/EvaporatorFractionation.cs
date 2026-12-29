@@ -33,6 +33,7 @@ namespace EvaporatorFractionation
         public static ConfigEntry<bool> Enabled;
         public static ConfigEntry<float> BonusPerModule;
         public static ConfigEntry<int> PowerPerModule;
+        private static ModLog log;
 
         public static string L(string key)
         {
@@ -44,11 +45,31 @@ namespace EvaporatorFractionation
             return delegate { return ModHelper.GetLocalized(ModId, key); };
         }
 
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log("[EvapFrac] " + msg);
+        }
+
+        public static void LogWarning(string msg)
+        {
+            if (log != null) log.Warning(msg);
+            else Debug.LogWarning("[EvapFrac] " + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError("[EvapFrac] " + msg);
+        }
+
         public void Init(ModManifest manifest)
         {
+            log = manifest == null ? null : new ModLog(manifest);
+            string modId = manifest == null ? ModId : manifest.ID;
             try
             {
-                ModConfig cfg = ModConfig.For(ModId);
+                ModConfig cfg = ModHelper.GetConfig(modId);
                 string sec = "Evaporator";
                 Enabled = cfg.Define("enabled", true, sec,
                     T("cfg_enabled_name"),
@@ -67,9 +88,9 @@ namespace EvaporatorFractionation
             }
             catch (Exception e)
             {
-                Debug.LogError("[EvapFrac] Config failed, using defaults: " + e);
+                LogError("Config failed, using defaults: " + e);
             }
-            Debug.Log("[EvapFrac] Loaded: evaporator chem module bay + fractional distillation.");
+            LogInfo("Loaded: evaporator chem module bay + fractional distillation.");
         }
 
         public void OnEnable()
@@ -77,7 +98,6 @@ namespace EvaporatorFractionation
             if (Enabled != null) Enabled.OnChanged += OnEnabledChanged;
             if (PowerPerModule != null) PowerPerModule.OnChanged += OnPowerPerModuleChanged;
             ModHook.OnGameLoadedLate += EvaporatorPatch.SyncExistingPower;
-            EvaporatorPatch.SyncExistingPower();
         }
 
         public void OnDisable()
@@ -124,7 +144,7 @@ namespace EvaporatorFractionation
             }
             catch (Exception e)
             {
-                Debug.LogError("[EvapFrac] Setup failed, evaporator stays vanilla / 初始化失败，此蒸发器保持原版: " + e);
+                EvaporatorFractionationMod.LogError("Setup failed, evaporator stays vanilla / 初始化失败，此蒸发器保持原版: " + e);
             }
         }
 
@@ -146,7 +166,7 @@ namespace EvaporatorFractionation
         {
             if (machine == null || machine.contentWindow == null) return;
             MachineryPanelRow row = machine.contentWindow.childElement as MachineryPanelRow;
-            if (row == null) { Debug.LogWarning("[EvapFrac] Unexpected window layout / 窗口结构不符，跳过"); return; }
+            if (row == null) { EvaporatorFractionationMod.LogWarning("Unexpected window layout / 窗口结构不符，跳过"); return; }
 
             EvapSlots s = new EvapSlots();
             s.machine = machine;
@@ -156,7 +176,7 @@ namespace EvaporatorFractionation
             s.water = row.GetStorage(3) as GameSlotInventory;
             if (s.battery == null || s.modules == null || s.container == null || s.water == null || row.GetStorage(5) != null)
             {
-                Debug.LogWarning("[EvapFrac] Unexpected storage layout / 槽位结构不符，跳过");
+                EvaporatorFractionationMod.LogWarning("Unexpected storage layout / 槽位结构不符，跳过");
                 return;
             }
 
@@ -249,7 +269,7 @@ namespace EvaporatorFractionation
             }
             catch (Exception e)
             {
-                Debug.LogError("[EvapFrac] Power update failed / 耗电更新失败: " + e);
+                EvaporatorFractionationMod.LogError("Power update failed / 耗电更新失败: " + e);
             }
         }
 
@@ -286,7 +306,7 @@ namespace EvaporatorFractionation
             }
             catch (Exception e)
             {
-                Debug.LogError("[EvapFrac] Fractionation failed / 分馏出错: " + e);
+                EvaporatorFractionationMod.LogError("Fractionation failed / 分馏出错: " + e);
             }
         }
 

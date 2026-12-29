@@ -10,8 +10,9 @@
 生成：
   ModSource\\<文件夹名>\\<文件夹名>.cs   代码模板（IMod、Mod 设置、中英文、Harmony 补丁示例）
   ModSource\\<文件夹名>\\build.bat       用 Windows 自带 csc.exe 编译，报错写进 build_log.txt
-  Mods\\<文件夹名>\\manifest.xml         GameVersions 0.46
+  Mods\\<文件夹名>\\manifest.xml         GameVersions 1.0.0 - 1.0.2
   Mods\\<文件夹名>\\说明.txt
+  Mods\\<文件夹名>\\Localization\\en.csv / zh.csv
 已存在的文件不会覆盖。
 """
 import os, sys
@@ -53,6 +54,20 @@ def main(argv):
     write(os.path.join(src, 'build.bat'), render(os.path.join(TPL, 'build.bat'), m), crlf=True)
     write(os.path.join(out, 'manifest.xml'), render(os.path.join(TPL, 'manifest.xml'), m), crlf=True)
     write(os.path.join(out, '说明.txt'), render(os.path.join(TPL, '说明.txt'), m), crlf=True)
+    loc_en = (
+        'cfg_enabled_name,Enabled\n'
+        'cfg_enabled_desc,When off, vanilla behaviour is used.\n'
+        'cfg_example_name,Example value\n'
+        'cfg_example_desc,What this value does. Range 0-100.\n'
+    )
+    loc_zh = (
+        'cfg_enabled_name,启用\n'
+        'cfg_enabled_desc,关闭后恢复原版行为。\n'
+        'cfg_example_name,示例数值\n'
+        'cfg_example_desc,说明这个数值的作用。范围 0–100。\n'
+    )
+    write(os.path.join(out, 'Localization', 'en.csv'), loc_en, crlf=False)
+    write(os.path.join(out, 'Localization', 'zh.csv'), loc_zh, crlf=False)
     print('完成。改好 .cs 后双击 build.bat 编译；进游戏在 Mod 菜单“审阅并启用”，然后完全重启。')
     return 0
 

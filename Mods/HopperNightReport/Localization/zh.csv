@@ -1,0 +1,6 @@
+# 简体中文
+mod_name,"料斗夜间报告"
+scheduled,"料斗定时搬运 {0} 件（{1}）"
+overflow,"料斗接收溢出物品 {0} 件（{1}）"
+scheduled_blocked,"料斗定时搬运时有物品未能放入目标库存，本次留在原库存。"
+item_separator,"、"

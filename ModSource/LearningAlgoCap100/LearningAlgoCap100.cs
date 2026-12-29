@@ -11,9 +11,24 @@ namespace LearningAlgoCap100
 {
     public class LearningAlgoCap100Mod : IMod
     {
+        private static ModLog log;
+
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log("[LearningAlgoCap100] " + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError("[LearningAlgoCap100] " + msg);
+        }
+
         public void Init(ModManifest manifest)
         {
-            Debug.Log("[LearningAlgoCap100] Loaded: Self-Learning Algorithm caps set to " + OnUsedLearningAlgoPatch.Cap + ".");
+            log = manifest == null ? null : new ModLog(manifest);
+            LogInfo("Loaded: Self-Learning Algorithm caps set to " + OnUsedLearningAlgoPatch.Cap + ".");
         }
 
         public void OnEnable() { }
@@ -48,7 +63,7 @@ namespace LearningAlgoCap100
             }
             catch (Exception e)
             {
-                Debug.LogError("[LearningAlgoCap100] Error, falling back to vanilla cap: " + e);
+                LearningAlgoCap100Mod.LogError("Error, falling back to vanilla cap: " + e);
             }
         }
     }

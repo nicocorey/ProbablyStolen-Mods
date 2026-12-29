@@ -1,0 +1,6 @@
+# English
+mod_name,"Hopper Night Report"
+scheduled,"Scheduled hopper transfers moved {0} item(s) ({1})"
+overflow,"Hoppers received {0} overflow item(s) ({1})"
+scheduled_blocked,"Some items could not fit in the destination inventory during scheduled hopper transfers and stayed where they were."
+item_separator,", "

@@ -2,8 +2,9 @@
 // 让净水器在容器主要成分是试剂时，把试剂当作“溶剂”，去除其中的杂质。
 // 规则沿用原版净水器：
 //   每晚处理量 = (min(总体积, 10 L) × 0.3% + 25 mL) × (脏度加成 + 性能/100) × 1.25
-//   纯度上限由质量加成决定（<15: 99%，≥200: 100%）
-//   去除顺序：颗粒大的先去；矿物质、化学污染物、重金属最后去
+//   纯度上限由质量加成决定（<15: 99.01%，≥200: 100%）
+//   按 1.0.1.5 原版顺序先去除其他杂质，再处理重金属和化学污染物。
+//   每组按比例去除，直接扣除杂质体积。
 // v1.1.0：试剂量不超过水量时交给原版；日志改为中英双语。
 // 写法保持 C# 5 兼容，方便用 Windows 自带的 csc.exe 编译。
 using System;
@@ -15,9 +16,24 @@ namespace ReagentPurifier
 {
     public class ReagentPurifierMod : IMod
     {
+        private static ModLog log;
+
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log("[ReagentPurifier] " + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError("[ReagentPurifier] " + msg);
+        }
+
         public void Init(ModManifest manifest)
         {
-            Debug.Log("[ReagentPurifier] Loaded: water purifiers can now purify chemical reagents.");
+            log = manifest == null ? null : new ModLog(manifest);
+            LogInfo("Loaded: water purifiers can now purify chemical reagents.");
         }
 
         public void OnEnable() { }
@@ -36,12 +52,7 @@ namespace ReagentPurifier
 
         // 不算杂质也不算试剂（会被蒸发器蒸掉）
         static readonly HashSet<string> Solvents = new HashSet<string> { "water", "alcohol" };
-
-        // 原版净水器最后才处理的三种
-        static readonly HashSet<string> RemovedLast = new HashSet<string>
-        {
-            "mineral", "chemical_contaminant", "heavy_metal"
-        };
+        static readonly HashSet<string> RemovedLast = new HashSet<string> { "heavy_metal", "chemical_contaminant" };
 
         static int Part(GameItem container, string id)
         {
@@ -63,7 +74,8 @@ namespace ReagentPurifier
                 int dominantAmount = 0;
                 long reagentTotal = 0;
                 long impurityTotal = 0;
-                List<Liquid> impurities = new List<Liquid>();
+                var otherImpurities = new List<KeyValuePair<string, int>>();
+                var lastImpurities = new List<KeyValuePair<string, int>>();
 
                 foreach (Liquid l in Liquid.Liquids)
                 {
@@ -71,8 +83,18 @@ namespace ReagentPurifier
                     int amount = Part(container, l.identifier);
                     if (amount <= 0 || Solvents.Contains(l.identifier)) continue;
                     if (amount > dominantAmount) { dominant = l.identifier; dominantAmount = amount; }
-                    if (Reagents.Contains(l.identifier)) reagentTotal += amount;
-                    else { impurities.Add(l); impurityTotal += amount; }
+                    if (Reagents.Contains(l.identifier))
+                    {
+                        reagentTotal += amount;
+                        continue;
+                    }
+
+                    impurityTotal += amount;
+                    if (l.canBeRemovedByPurifier)
+                    {
+                        var group = RemovedLast.Contains(l.identifier) ? lastImpurities : otherImpurities;
+                        group.Add(new KeyValuePair<string, int>(l.currentPart, amount));
+                    }
                 }
 
                 // 主要成分不是试剂（例如普通的水）→ 交给原版逻辑
@@ -101,36 +123,59 @@ namespace ReagentPurifier
                 long need = impurityTotal - allowed;
                 if (need <= 0 || budget <= 0) return false;
                 long toRemove = Math.Min(need, budget);
-
-                impurities.Sort(delegate (Liquid a, Liquid b)
-                {
-                    int la = RemovedLast.Contains(a.identifier) ? 1 : 0;
-                    int lb = RemovedLast.Contains(b.identifier) ? 1 : 0;
-                    if (la != lb) return la.CompareTo(lb);
-                    return b.particleSize.CompareTo(a.particleSize);
-                });
-
-                long removed = 0;
-                foreach (Liquid l in impurities)
-                {
-                    if (removed >= toRemove) break;
-                    int amount = Part(container, l.identifier);
-                    if (amount <= 0) continue;
-                    int r = (int)Math.Min((long)amount, toRemove - removed);
-                    // +0.1 µL 防止浮点截断少算 1 µL
-                    ChemicalHelper.SetChemContentML(container, l.identifier, ((amount - r) + 0.1) / 1000.0);
-                    removed += r;
-                }
-
-                WaterFeatureHelper.UpdateWaterFeature(container, false);
+                long removed = RemoveGroup(container, otherImpurities, toRemove);
+                removed += RemoveGroup(container, lastImpurities, toRemove - removed);
+                if (removed > 0)
+                    WaterFeatureHelper.UpdateWaterFeature(container, false);
                 __result = (int)removed;
                 return false;
             }
             catch (Exception e)
             {
-                Debug.LogError("[ReagentPurifier] Error, falling back to vanilla: " + e);
+                ReagentPurifierMod.LogError("Error, falling back to vanilla: " + e);
                 return true;
             }
+        }
+
+        static long RemoveGroup(GameItem container, List<KeyValuePair<string, int>> impurities, long budget)
+        {
+            if (budget <= 0 || impurities.Count == 0) return 0;
+
+            long total = 0;
+            foreach (var impurity in impurities)
+                total += impurity.Value;
+            long toRemove = Math.Min(total, budget);
+
+            long[] cut = new long[impurities.Count];
+            long assigned = 0;
+            for (int i = 0; i < impurities.Count; i++)
+            {
+                cut[i] = impurities[i].Value * toRemove / total;
+                assigned += cut[i];
+            }
+            while (assigned < toRemove)
+            {
+                int largest = -1;
+                long largestRemaining = 0;
+                for (int i = 0; i < impurities.Count; i++)
+                {
+                    long remaining = impurities[i].Value - cut[i];
+                    if (remaining > largestRemaining)
+                    {
+                        largest = i;
+                        largestRemaining = remaining;
+                    }
+                }
+                cut[largest]++;
+                assigned++;
+            }
+            for (int i = 0; i < impurities.Count; i++)
+            {
+                if (cut[i] <= 0) continue;
+                int left = impurities[i].Value - (int)cut[i];
+                container.ModifyTag(impurities[i].Key, delegate (TagState t) { t.Enable().SetInt(left); }, false);
+            }
+            return assigned;
         }
     }
 }

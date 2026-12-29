@@ -12,9 +12,24 @@ namespace FillerweedGenome
 {
     public class FillerweedGenomeMod : IMod
     {
+        private static ModLog log;
+
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log("[FillerweedGenome] " + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError("[FillerweedGenome] " + msg);
+        }
+
         public void Init(ModManifest manifest)
         {
-            Debug.Log("[FillerweedGenome] Loaded: fillerweed base genome complexity set to " + GetComplexityPatch.Target + ".");
+            log = manifest == null ? null : new ModLog(manifest);
+            LogInfo("Loaded: fillerweed base genome complexity set to " + GetComplexityPatch.Target + ".");
         }
 
         public void OnEnable() { }
@@ -43,7 +58,7 @@ namespace FillerweedGenome
             }
             catch (Exception e)
             {
-                Debug.LogError("[FillerweedGenome] Error, falling back to vanilla complexity: " + e);
+                FillerweedGenomeMod.LogError("Error, falling back to vanilla complexity: " + e);
             }
         }
     }

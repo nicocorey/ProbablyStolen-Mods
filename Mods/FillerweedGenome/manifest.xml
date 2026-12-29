@@ -8,7 +8,7 @@
 
 把填料草的基因复杂度从 -8 改为 -100，DNA 编辑器编辑填料草时几乎不会因为复杂度和热度降低成功率、拖慢速度。编辑造成的复杂度变化照常计算。只改计算结果，不写入存档，可随时卸载。</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>

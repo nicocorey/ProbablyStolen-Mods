@@ -12,7 +12,7 @@ build_log.txt
 *.tmp
 
 # SteamCMD 打包与上传临时文件
-Workshop/content/
+**/Workshop/content/
 *.vdf
 
 # Python / IDE / 系统临时文件

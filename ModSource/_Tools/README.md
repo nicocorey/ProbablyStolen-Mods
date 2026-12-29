@@ -69,7 +69,7 @@ python new_mod.py BetterFurnace better-furnace 熔炉改良 "Better Furnace"
 - C# 5：不能用 `$""`、`?.`、`=>` 表达式成员、`nameof`、`out var`。
 - `Mods\` 里不能放 .bat/.exe/.ps1 等脚本；manifest 没列出的 DLL 也会被标记。
 - 不要用计算出来的字符串做反射（会被标 reflection-external）；常量字符串的 `AccessTools` 可以。
-- 游戏全局命名空间有自己的 `Debug` 类，`Debug.Log` 直接用就行。
+- 写日志优先用官方 `new ModLog(manifest)`（自动带 `<Name>` 前缀），未拿到 `manifest` 的离线回退场景再用 `Debug.Log`（游戏全局 `Debug` 类包装了 `UnityEngine.Debug`）。
 - 改了 DLL 或 manifest 后要在 Mod 菜单重新“审阅并启用”，再完全重启游戏。
 - 机器窗口的槽位按序号存档：给机器加槽位只能**追加在末尾**（`MachineryPanelRow.Add`），显示顺序用 `SetDisplayOrder` 调。
 - 发布到工坊的 upload.bat 必须纯 ASCII。

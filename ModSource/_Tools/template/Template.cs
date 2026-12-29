@@ -3,7 +3,7 @@
 // 说明：（写清楚改了什么、原版是怎样的、出错时怎么回退）
 //
 // 写法保持 C# 5 兼容（Windows 自带 csc.exe）：不能用 $"" 字符串插值、?. 、=> 表达式成员、nameof、out var。
-// 日志：Debug.Log 会用到游戏自己的全局 Debug 类（包装 UnityEngine.Debug），没问题。
+// 日志：在 Init(manifest) 中初始化 new ModLog(manifest)，自动带上模组名前缀。
 // 扫描器：不要读写文件/联网/启动进程/动态代码/计算出来的反射名；Mods 文件夹里不要放 .bat 等脚本。
 using System;
 using System.Collections.Generic;
@@ -19,47 +19,60 @@ namespace __FOLDER__
 
         public static ConfigEntry<bool> Enabled;
         public static ConfigEntry<float> ExampleValue;
+        private static ModLog log;
 
-        // 当前语言是否中文
-        public static bool Zh()
+        public static string L(string key)
         {
-            try
-            {
-                string code = LocHelper.GetCurrentLocaleCode();
-                return code != null && code.StartsWith("zh");
-            }
-            catch { return false; }
+            return ModHelper.GetLocalized(ModId, key);
         }
 
-        public static string L(string zh, string en) { return Zh() ? zh : en; }
-
-        static Func<string> T(string zh, string en)
+        static Func<string> T(string key)
         {
-            return delegate { return Zh() ? zh : en; };
+            return delegate { return ModHelper.GetLocalized(ModId, key); };
+        }
+
+        public static void LogInfo(string msg)
+        {
+            if (log != null) log.Log(msg);
+            else Debug.Log(Tag + msg);
+        }
+
+        public static void LogWarning(string msg)
+        {
+            if (log != null) log.Warning(msg);
+            else Debug.LogWarning(Tag + msg);
+        }
+
+        public static void LogError(string msg)
+        {
+            if (log != null) log.Error(msg);
+            else Debug.LogError(Tag + msg);
         }
 
         public void Init(ModManifest manifest)
         {
+            log = manifest == null ? null : new ModLog(manifest);
+            string modId = manifest == null ? ModId : manifest.ID;
             try
             {
-                ModConfig cfg = ModConfig.For(ModId);
+                ModConfig cfg = ModHelper.GetConfig(modId);
                 string sec = "General";
                 Enabled = cfg.Define("enabled", true, sec,
-                    T("启用", "Enabled"),
-                    T("关闭后恢复原版行为。", "When off, vanilla behaviour is used."),
+                    T("cfg_enabled_name"),
+                    T("cfg_enabled_desc"),
                     false);
                 // min/max 传 null = 输入框（游戏的滑块不显示数字），范围在代码里限制
                 ExampleValue = cfg.Define("example_value", 1f, sec,
-                    T("示例数值", "Example value"),
+                    T("cfg_example_name"),
                     (float?)null, (float?)null,
-                    T("说明这个数值的作用。范围 0–100。", "What this value does. Range 0–100."),
+                    T("cfg_example_desc"),
                     false);
             }
             catch (Exception e)
             {
-                Debug.LogError(Tag + "Config failed, using defaults / 设置读取失败，使用默认值: " + e);
+                LogError("Config failed, using defaults / 设置读取失败，使用默认值: " + e);
             }
-            Debug.Log(Tag + "Loaded / 已加载");
+            LogInfo("Loaded / 已加载");
         }
 
         public void OnEnable() { }
@@ -87,7 +100,7 @@ namespace __FOLDER__
     //         }
     //         catch (Exception e)
     //         {
-    //             Debug.LogError(__FOLDER__Mod.Tag + "Error, falling back to vanilla / 出错，改用原版: " + e);
+    //             __FOLDER__Mod.LogError("Error, falling back to vanilla / 出错，改用原版: " + e);
     //             return true;
     //         }
     //     }

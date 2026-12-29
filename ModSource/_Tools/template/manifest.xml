@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod>
+<Manifest>
   <ID>__MODID__</ID>
   <Name>__NAME_ZH__ __NAME_EN__</Name>
   <Author>fluoswy</Author>
   <ModVersion>1.0.0</ModVersion>
   <Description>（中文简介）（English description）</Description>
   <GameVersions>
-    <Version>0.46</Version>
+    <Version>1.0.0 - 1.0.2</Version>
   </GameVersions>
   <Prerequisites />
   <Assemblies>
     <Assembly>__FOLDER__.dll</Assembly>
   </Assemblies>
   <Capabilities />
-</Mod>
+</Manifest>
